@@ -1,0 +1,21 @@
+name: Add issues to Development Hub
+
+on:
+  issues:
+    types: [opened, reopened, transferred]
+
+permissions: {}
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add issue to the project
+        if: env.PROJECT_SYNC_TOKEN != ''
+        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2.0.1
+        with:
+          project-url: https://github.com/orgs/Van1llaLand/projects/1
+          github-token: ${{ env.PROJECT_SYNC_TOKEN }}
+        env:
+          PROJECT_SYNC_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}

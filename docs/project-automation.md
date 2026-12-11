@@ -1,15 +1,15 @@
 # Автоматизация Development Hub
 
-## Включено
+## Правила автоматизации
 
-- Новые открытые issues из `task-hub` автоматически добавляются в Project.
+- Workflow `Add issues to Development Hub` добавляет новые, повторно открытые и перенесённые issues из `task-hub` после настройки секрета Actions.
 - Новые sub-issues автоматически добавляются в тот же Project.
 - Добавленный issue получает Status `Inbox`.
 - Повторно открытый issue получает Status `Triage`.
 
-## Ограничение GitHub Free
+## Технические задачи
 
-Для Project доступен один auto-add workflow. Он закреплён за `task-hub`, потому что это единая точка входа. Технические задачи из остальных репозиториев попадают в Project как sub-issues; отдельные прямые issues при необходимости добавляются вручную.
+Задачи из остальных репозиториев попадают в Project как sub-issues. Отдельные прямые issues можно добавить вручную.
 
 Поля `Направление`, `Ответственная команда` и `Приоритет` заполняет reviewer во время Triage. Автоматический переход закрытого issue в `Done` выключен, чтобы закрытие отклонённой задачи не перезаписывало Status `Rejected`. Автоматический переход merged pull request в `Done` также выключен: задачи сборки должны сначала пройти `Ready for Verification`.
 
@@ -43,4 +43,4 @@ Label `rejected` ставится всегда. Причину можно зап
 
 ### Доступ автоматизации
 
-В настройках Actions репозитория `task-hub` добавьте секрет `PROJECT_SYNC_TOKEN`. Используйте отдельный fine-grained PAT с доступом к организации Van1llaLand и её проекту (`Projects: read`), а также к связанным репозиториям (`Issues: read and write`, `Metadata: read`). Workflow запускается после добавления секрета и использует `contents: read` для получения собственного кода.
+В настройках Actions репозитория `task-hub` добавьте секрет `PROJECT_SYNC_TOKEN`. Используйте отдельный fine-grained PAT с доступом к организации Van1llaLand и её проекту (`Projects: read and write`), а также к связанным репозиториям (`Issues: read and write`, `Metadata: read`). Оба workflow используют этот секрет. Синхронизация запрашивает у встроенного токена только `contents: read` для checkout.
