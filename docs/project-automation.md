@@ -43,4 +43,4 @@ Label `rejected` ставится всегда. Причину можно зап
 
 ### Доступ автоматизации
 
-Repository secret `PROJECT_SYNC_TOKEN` сейчас содержит OAuth-токен GitHub CLI пользователя `1VicTim1`. При будущей ротации можно использовать OAuth-токен с доступом к Project и Issues либо fine-grained token с `Projects: read` для организации, `Issues: read and write` для подключённых репозиториев и `Metadata: read`. Workflow имеет только `contents: read`; токен не выводится в лог.
+В настройках Actions репозитория `task-hub` добавьте секрет `PROJECT_SYNC_TOKEN`. Используйте отдельный fine-grained PAT с доступом к организации Van1llaLand и её проекту (`Projects: read`), а также к связанным репозиториям (`Issues: read and write`, `Metadata: read`). Workflow запускается после добавления секрета и использует `contents: read` для получения собственного кода.

@@ -186,7 +186,7 @@ export async function main({ env = process.env, client = null, log = console.log
   const token = env.GH_TOKEN;
   if (!token) throw new Error('GH_TOKEN is required');
 
-  const owner = env.PROJECT_OWNER || 'Th1rdPlanet';
+  const owner = env.PROJECT_OWNER || 'Van1llaLand';
   const number = Number(env.PROJECT_NUMBER || '1');
   if (!Number.isInteger(number) || number < 1) throw new Error('PROJECT_NUMBER must be a positive integer');
 

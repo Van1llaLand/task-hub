@@ -34,10 +34,10 @@ function issueItem({
             __typename: 'Issue',
             id: 'I_3',
             number: 3,
-            url: 'https://github.com/Th1rdPlanet/task-hub/issues/3',
+            url: 'https://github.com/Van1llaLand/task-hub/issues/3',
             state,
             stateReason,
-            repository: { name: 'task-hub', owner: { login: 'Th1rdPlanet' } },
+            repository: { name: 'task-hub', owner: { login: 'Van1llaLand' } },
             labels: { nodes: labels.map((name) => ({ name })) },
             comments: { nodes: comments.map((body) => ({ body })), pageInfo: commentsPageInfo },
           }
@@ -80,9 +80,9 @@ test('syncs an Issue while preserving unrelated labels', async () => {
   assert.deepEqual(
     client.calls.map(([name, ...args]) => [name, ...args.slice(0, 4)]),
     [
-      ['ensureLabel', 'Th1rdPlanet', 'task-hub', 'в работе', { color: '1D76DB', description: 'Задача выполняется' }],
-      ['addLabels', 'Th1rdPlanet', 'task-hub', 3, ['в работе']],
-      ['removeLabel', 'Th1rdPlanet', 'task-hub', 3, 'на рассмотрении'],
+      ['ensureLabel', 'Van1llaLand', 'task-hub', 'в работе', { color: '1D76DB', description: 'Задача выполняется' }],
+      ['addLabels', 'Van1llaLand', 'task-hub', 3, ['в работе']],
+      ['removeLabel', 'Van1llaLand', 'task-hub', 3, 'на рассмотрении'],
     ],
   );
 });
@@ -117,7 +117,7 @@ test('comments and closes Rejected from a Project reason without duplicating its
   assert.match(commentBody, /Причина: Не входит в планы/);
   assert.deepEqual(firstClient.calls.at(-1), [
     'setIssueState',
-    'Th1rdPlanet',
+    'Van1llaLand',
     'task-hub',
     3,
     'closed',
@@ -151,7 +151,7 @@ test('closes Rejected from an issue comment without posting another comment', as
   assert.equal(client.calls.some(([name]) => name === 'addComment'), false);
   assert.deepEqual(client.calls.at(-1), [
     'setIssueState',
-    'Th1rdPlanet',
+    'Van1llaLand',
     'task-hub',
     3,
     'closed',
@@ -186,7 +186,7 @@ test('reads older comment pages before deciding whether Rejected has a reason', 
   assert.equal(client.calls.some(([name]) => name === 'addComment'), false);
   assert.deepEqual(client.calls.at(-1), [
     'setIssueState',
-    'Th1rdPlanet',
+    'Van1llaLand',
     'task-hub',
     3,
     'closed',
@@ -251,7 +251,7 @@ test('continues after one item fails and returns a failing summary', async () =>
     if (mutation === 1) throw new Error('first item failed');
   };
 
-  const summary = await synchronizeProject(client, { owner: 'Th1rdPlanet', number: 1 });
+  const summary = await synchronizeProject(client, { owner: 'Van1llaLand', number: 1 });
 
   assert.deepEqual(
     { checked: summary.checked, changed: summary.changed, skipped: summary.skipped },

@@ -41,7 +41,7 @@ test('paginates every Project item exactly once', async () => {
     },
   };
 
-  const items = await paginateProjectItems(client, { owner: 'Th1rdPlanet', number: 1 });
+  const items = await paginateProjectItems(client, { owner: 'Van1llaLand', number: 1 });
 
   assert.equal(items.length, 101);
   assert.equal(new Set(items.map(({ id }) => id)).size, 101);
@@ -59,7 +59,7 @@ test('creates a missing label before assigning it', async () => {
     },
   });
 
-  await client.ensureLabel('Th1rdPlanet', 'eSCore', 'в работе', {
+  await client.ensureLabel('Van1llaLand', 'eSCore', 'в работе', {
     color: '1D76DB',
     description: 'Задача выполняется',
   });
@@ -85,20 +85,20 @@ test('emits the exact REST mutations for labels, comments, and issue state', asy
     },
   });
 
-  await client.addLabels('Th1rdPlanet', 'task-hub', 3, ['rejected']);
-  await client.removeLabel('Th1rdPlanet', 'task-hub', 3, 'на рассмотрении');
-  await client.addComment('Th1rdPlanet', 'task-hub', 3, 'Причина');
-  await client.setIssueState('Th1rdPlanet', 'task-hub', 3, 'closed', 'not_planned');
-  await client.setIssueState('Th1rdPlanet', 'task-hub', 3, 'open');
+  await client.addLabels('Van1llaLand', 'task-hub', 3, ['rejected']);
+  await client.removeLabel('Van1llaLand', 'task-hub', 3, 'на рассмотрении');
+  await client.addComment('Van1llaLand', 'task-hub', 3, 'Причина');
+  await client.setIssueState('Van1llaLand', 'task-hub', 3, 'closed', 'not_planned');
+  await client.setIssueState('Van1llaLand', 'task-hub', 3, 'open');
 
   assert.deepEqual(
     requests.map(({ url, options }) => [options.method, new URL(url).pathname, options.body && JSON.parse(options.body)]),
     [
-      ['POST', '/repos/Th1rdPlanet/task-hub/issues/3/labels', { labels: ['rejected'] }],
-      ['DELETE', '/repos/Th1rdPlanet/task-hub/issues/3/labels/%D0%BD%D0%B0%20%D1%80%D0%B0%D1%81%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D0%B8', undefined],
-      ['POST', '/repos/Th1rdPlanet/task-hub/issues/3/comments', { body: 'Причина' }],
-      ['PATCH', '/repos/Th1rdPlanet/task-hub/issues/3', { state: 'closed', state_reason: 'not_planned' }],
-      ['PATCH', '/repos/Th1rdPlanet/task-hub/issues/3', { state: 'open' }],
+      ['POST', '/repos/Van1llaLand/task-hub/issues/3/labels', { labels: ['rejected'] }],
+      ['DELETE', '/repos/Van1llaLand/task-hub/issues/3/labels/%D0%BD%D0%B0%20%D1%80%D0%B0%D1%81%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D0%B8', undefined],
+      ['POST', '/repos/Van1llaLand/task-hub/issues/3/comments', { body: 'Причина' }],
+      ['PATCH', '/repos/Van1llaLand/task-hub/issues/3', { state: 'closed', state_reason: 'not_planned' }],
+      ['PATCH', '/repos/Van1llaLand/task-hub/issues/3', { state: 'open' }],
     ],
   );
 });

@@ -24,8 +24,9 @@ jobs:
         with:
           node-version: 20
       - name: Synchronize issue labels and state
+        if: env.GH_TOKEN != ''
         run: node scripts/sync-project-status.mjs
         env:
           GH_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
-          PROJECT_OWNER: Th1rdPlanet
+          PROJECT_OWNER: Van1llaLand
           PROJECT_NUMBER: '1'

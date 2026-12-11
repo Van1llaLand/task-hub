@@ -1,6 +1,6 @@
 # Схема Development Hub
 
-Project: [Th1rdPlanet — Development Hub](https://github.com/orgs/Th1rdPlanet/projects/1)
+Project: [Van1llaLand — Development Hub](https://github.com/orgs/Van1llaLand/projects/1)
 
 ## Status
 
@@ -9,7 +9,7 @@ Project: [Th1rdPlanet — Development Hub](https://github.com/orgs/Th1rdPlanet/p
 ## Пользовательские поля
 
 - **Приоритет:** High, Medium, Low.
-- **Направление:** eSCore, Assembly, Proxy, Сайт, Инфраструктура, Несколько репозиториев, Не определено.
+- **Направление:** eSCore, ExoLeaf, Selene, ThirdVelocity, VanillaAssembly, Assembly, Proxy, Сайт, Инфраструктура, Несколько репозиториев, Не определено.
 - **Тип:** Идея, Баг, Задача, Исследование, Миграция.
 - **Ответственная команда:** Triage, Core, Assembly, Proxy, Web, QA.
 - **Вид изменения:** Только конфиг, Обновить зависимость, Исправить существующий код, Заменить сторонний плагин, Создать свой плагин, Изменение Core, Изменение Proxy, Не применимо.
@@ -18,7 +18,7 @@ Project: [Th1rdPlanet — Development Hub](https://github.com/orgs/Th1rdPlanet/p
 
 ## Связанные репозитории
 
-`task-hub`, `eSCore`, `ExiledAssembly`, `ExiledProxyBuild`, `newera-sync`, `thenewera`.
+`task-hub`, `eSCore`, `VanillaAssembly`, `ThirdVelocity`, `ExoLeaf`, `Selene`.
 
 ## Основные представления
 
