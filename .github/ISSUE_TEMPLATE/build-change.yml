@@ -2,6 +2,8 @@ name: Изменить серверную сборку
 description: Изменить конфигурацию, плагин или состав серверной сборки
 title: "[Build]: "
 labels: [needs-triage]
+projects: [Van1llaLand/1]
+type: Task
 body:
   - type: markdown
     attributes:

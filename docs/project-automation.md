@@ -2,7 +2,7 @@
 
 ## Правила автоматизации
 
-- Workflow `Add issues to Development Hub` добавляет новые, повторно открытые и перенесённые issues из `task-hub` после настройки секрета Actions.
+- Формы `task-hub` добавляют issue в Development Hub сразу, когда у автора есть право записи в Project. Для остальных авторов, повторно открытых и перенесённых issues используется `Add issues to Development Hub` после настройки секрета Actions.
 - Новые sub-issues автоматически добавляются в тот же Project.
 - Добавленный issue получает Status `Inbox`.
 - Повторно открытый issue получает Status `Triage`.

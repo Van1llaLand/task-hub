@@ -2,6 +2,7 @@ name: Запрос по сайту
 description: Сообщить о проблеме сайта или предложить изменение
 title: "[Website]: "
 labels: [needs-triage]
+projects: [Van1llaLand/1]
 body:
   - type: markdown
     attributes:

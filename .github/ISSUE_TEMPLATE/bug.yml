@@ -2,6 +2,8 @@ name: Сообщить о баге
 description: Сообщить о наблюдаемой проблеме
 title: "[Bug]: "
 labels: [needs-triage, bug]
+projects: [Van1llaLand/1]
+type: Bug
 body:
   - type: markdown
     attributes:
@@ -31,3 +33,10 @@ body:
       description: Укажите приблизительно, не добавляя IP или персональные данные.
     validations:
       required: true
+  - type: upload
+    id: attachments
+    attributes:
+      label: Скриншот или короткая запись
+      description: Удали персональные данные и секреты перед загрузкой.
+    validations:
+      required: false

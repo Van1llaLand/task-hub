@@ -2,6 +2,8 @@ name: Предложить идею
 description: Предложить новую возможность или улучшение
 title: "[Idea]: "
 labels: [needs-triage, enhancement]
+projects: [Van1llaLand/1]
+type: Feature
 body:
   - type: markdown
     attributes:

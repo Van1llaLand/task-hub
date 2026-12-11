@@ -2,6 +2,8 @@ name: Другое / направление неизвестно
 description: Запрос, для которого пока непонятно направление
 title: "[Request]: "
 labels: [needs-triage]
+projects: [Van1llaLand/1]
+type: Task
 body:
   - type: markdown
     attributes:
