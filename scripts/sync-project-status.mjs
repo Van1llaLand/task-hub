@@ -3,6 +3,16 @@ import { pathToFileURL } from 'node:url';
 import { GitHubClient } from './github-client.mjs';
 import { LABEL_DEFINITIONS, planIssueChanges } from './status-policy.mjs';
 
+const NATIVE_OPEN_STATUSES = new Map([
+  ['Inbox', 'Backlog'],
+  ['Triage', 'Backlog'],
+  ['Ready', 'Todo'],
+  ['In Progress', 'In progress'],
+  ['Review', 'In review'],
+  ['Ready for Verification', 'In review'],
+  ['Deferred', 'Backlog'],
+]);
+
 const PROJECT_ITEMS_QUERY = `
   query ProjectItems($owner: String!, $number: Int!, $cursor: String) {
     organization(login: $owner) {
@@ -18,7 +28,14 @@ const PROJECT_ITEMS_QUERY = `
                 url
                 state
                 stateReason
-                repository { name owner { login } }
+                status { id category { key } }
+                repository {
+                  name
+                  owner { login }
+                  planningStatuses(first: 25) {
+                    nodes { id name category { state } }
+                  }
+                }
                 labels(first: 100) { nodes { name } }
                 comments(last: 100) {
                   nodes { body }
@@ -108,6 +125,10 @@ export async function syncIssue(client, item) {
   }
 
   const issue = item.content;
+  if (issue.state === 'CLOSED' && issue.status?.category?.key === 'duplicate') {
+    return { changed: false, skipped: true, reason: 'duplicate' };
+  }
+
   const owner = issue.repository.owner.login;
   const repository = issue.repository.name;
   const comments = status === 'Rejected'
@@ -139,8 +160,19 @@ export async function syncIssue(client, item) {
     await client.setIssueState(owner, repository, issue.number, plan.state, plan.stateReason);
   }
 
+  const willBeOpen = plan.state ? plan.state === 'open' : issue.state === 'OPEN';
+  const nativeName = NATIVE_OPEN_STATUSES.get(status);
+  const nativeStatus = willBeOpen && issue.repository.planningStatuses?.nodes.find(
+    ({ name, category }) => name === nativeName && category.state === 'OPEN',
+  );
+  const nativeChanged = Boolean(nativeStatus && nativeStatus.id !== issue.status?.id);
+  if (nativeChanged) {
+    await client.setIssueStatus(issue.id, nativeStatus.id);
+  }
+
   return {
     changed:
+      nativeChanged ||
       plan.addLabels.length > 0 ||
       plan.removeLabels.length > 0 ||
       plan.comment !== null ||

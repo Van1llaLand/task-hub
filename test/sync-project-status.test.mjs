@@ -66,6 +66,9 @@ function recordingClient({ failOnAdd = false } = {}) {
     async setIssueState(...args) {
       calls.push(['setIssueState', ...args]);
     },
+    async setIssueStatus(...args) {
+      calls.push(['setIssueStatus', ...args]);
+    },
   };
 }
 
@@ -260,4 +263,29 @@ test('continues after one item fails and returns a failing summary', async () =>
   assert.equal(summary.errors.length, 1);
   assert.equal(summary.errors[0].itemId, 'bad');
   assert.equal(client.calls.some(([name, , , , labels]) => name === 'addLabels' && labels?.[0] === 'готово к работе'), true);
+});
+
+test('sets the native In review badge from Ready for Verification only when needed', async () => {
+  const item = issueItem({ status: 'Ready for Verification', labels: ['проверка'] });
+  const review = { id: 'IS_review', name: 'In review', category: { state: 'OPEN' } };
+  item.content.status = { id: 'IS_todo', name: 'Todo' };
+  item.content.repository.planningStatuses = { nodes: [review] };
+  const client = recordingClient();
+
+  assert.equal((await syncIssue(client, item)).changed, true);
+  assert.deepEqual(client.calls, [['setIssueStatus', 'I_3', 'IS_review']]);
+
+  item.content.status = review;
+  client.calls.length = 0;
+  assert.equal((await syncIssue(client, item)).changed, false);
+  assert.deepEqual(client.calls, []);
+});
+
+test('preserves issues marked as duplicates by GitHub', async () => {
+  const item = issueItem({ status: 'In Progress', state: 'CLOSED' });
+  item.content.status = { id: 'IS_duplicate', name: 'Duplicate', category: { key: 'duplicate' } };
+  const client = recordingClient();
+
+  assert.equal((await syncIssue(client, item)).reason, 'duplicate');
+  assert.deepEqual(client.calls, []);
 });

@@ -70,6 +70,17 @@ export class GitHubClient {
     );
   }
 
+  setIssueStatus(issueId, statusId) {
+    return this.graphql(
+      `mutation SetIssueStatus($issueId: ID!, $statusId: ID!) {
+        setIssueStatus(input: { issueId: $issueId, statusId: $statusId }) {
+          issue { id }
+        }
+      }`,
+      { issueId, statusId },
+    );
+  }
+
   setIssueState(owner, repository, number, state, stateReason = null) {
     return this.request(
       'PATCH',
