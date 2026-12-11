@@ -9,7 +9,7 @@ test('workflow exposes scheduled and manual synchronization with guarded executi
 
   assert.match(source, /cron:\s*['"]\*\/5 \* \* \* \*['"]/);
   assert.match(source, /workflow_dispatch:/);
-  assert.match(source, /node-version:\s*20/);
+  assert.match(source, /node-version:\s*24/);
   assert.match(source, /GH_TOKEN:\s*\$\{\{ secrets\.PROJECT_SYNC_TOKEN \}\}/);
   assert.match(source, /timeout-minutes:\s*10/);
   assert.match(source, /group:\s*project-issue-status-sync/);
