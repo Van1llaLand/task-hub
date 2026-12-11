@@ -9,7 +9,7 @@ Project: [Van1llaLand — Development Hub](https://github.com/orgs/Van1llaLand/p
 ## Пользовательские поля
 
 - **Приоритет:** High, Medium, Low.
-- **Направление:** eSCore, ExoLeaf, Selene, ThirdVelocity, VanillaAssembly, Assembly, Proxy, Сайт, Инфраструктура, Несколько репозиториев, Не определено.
+- **Направление:** eSCore, ExoLeaf, Selene, ThirdVelocity, VanillaAssembly, Rahu, Assembly, Proxy, Сайт, Инфраструктура, Несколько репозиториев, Не определено.
 - **Тип:** Идея, Баг, Задача, Исследование, Миграция.
 - **Ответственная команда:** Triage, Core, Assembly, Proxy, Web, QA.
 - **Вид изменения:** Только конфиг, Обновить зависимость, Исправить существующий код, Заменить сторонний плагин, Создать свой плагин, Изменение Core, Изменение Proxy, Не применимо.
@@ -18,7 +18,7 @@ Project: [Van1llaLand — Development Hub](https://github.com/orgs/Van1llaLand/p
 
 ## Связанные репозитории
 
-`task-hub`, `eSCore`, `VanillaAssembly`, `ThirdVelocity`, `ExoLeaf`, `Selene`.
+`task-hub`, `eSCore`, `VanillaAssembly`, `ThirdVelocity`, `ExoLeaf`, `Selene`, `Rahu`.
 
 ## Основные представления
 
